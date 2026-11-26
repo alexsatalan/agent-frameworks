@@ -12,6 +12,9 @@ import { config } from "dotenv";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+process.env.GOOGLE_VERTEX_PROJECT = "gen-lang-client-0322186943";
+process.env.GOOGLE_VERTEX_LOCATION = "us-central1";
+
 function findEnv(start = process.cwd()): string | undefined {
   let dir = start;
   while (true) {

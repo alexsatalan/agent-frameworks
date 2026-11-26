@@ -25,6 +25,12 @@ import { mkdirSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { Agent } from "@mastra/core/agent";
 import { boardTools, makeFilesystem, WORKSPACE } from "./tools.ts";
 import { resetBoard, addGoal, claimTodo, showBoard, BOARD_PATH } from "./board.ts";
+import { createVertex } from "@ai-sdk/google-vertex";
+
+const vertex = createVertex({
+  project: process.env.GOOGLE_VERTEX_PROJECT,
+  location: process.env.GOOGLE_VERTEX_LOCATION,
+});
 
 // Day 5 mode is "<taskId> <boardPath>". Run bare (npm run worker), none of this fires.
 const args = process.argv.slice(2);
@@ -68,7 +74,7 @@ const worker = new Agent({
   id: "worker",
   name: "Worker",
   instructions: INSTRUCTIONS,
-  model: "openai/" + (process.env.WORKER_MODEL ?? "gpt-5.4-mini"),
+  model: vertex("gemini-2.5-flash"),
   tools: { ...boardTools, ...(await filesystem.listTools()) },
 });
 

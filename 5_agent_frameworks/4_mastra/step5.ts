@@ -18,6 +18,12 @@ import { mkdirSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { Agent } from "@mastra/core/agent";
 import { boardTools, makeFilesystem, WORKSPACE } from "./tools.ts";
 import { resetBoard, addGoal, claimTodo, showBoard } from "./board.ts";
+import { createVertex } from "@ai-sdk/google-vertex";
+
+const vertex = createVertex({
+  project: process.env.GOOGLE_VERTEX_PROJECT,
+  location: process.env.GOOGLE_VERTEX_LOCATION,
+});
 
 const GOAL = "Read notes.txt, translate its contents into natural Spanish, and write the Spanish to spanish.txt.";
 
@@ -41,7 +47,7 @@ const worker = new Agent({
   id: "worker",
   name: "Worker",
   instructions: INSTRUCTIONS,
-  model: "openai/gpt-5.4-mini",
+  model: vertex("gemini-2.5-flash"),
   tools: { ...boardTools, ...(await filesystem.listTools()) },
 });
 

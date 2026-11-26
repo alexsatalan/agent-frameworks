@@ -18,12 +18,13 @@ dependencies = [
     "langchain-openai>=1.2.2",
     "langgraph>=1.2.4",
     "langgraph-checkpoint-sqlite>=3.1.0",
+    "litellm[google]>=1.93.0",
     "massive>=2.8.0",
     "openai>=2.34.0",
     "openai-agents[viz]>=0.15.1",
     "plotly>=6.8.0",
     "pydantic>=2.13.3",
-    "pydantic-ai-slim[mcp,openai]>=1.107.0",
+    "pydantic-ai-slim[mcp,openai]>=2.70.0",
     "pypdf>=6.10.2",
     "python-dotenv>=1.2.2",
     "python-pptx>=1.0.2",
@@ -31,7 +32,10 @@ dependencies = [
     "rich>=15.0.0",
     "strands-agents[openai]>=1.43.0",
     "uvicorn[standard]>=0.46.0",
+    "rich>=14.2.0",
     "wikipedia>=1.4.0",
+    "agent-framework-gemini>=1.0.0b261112",
+    "mcp>=2.2,<3",
 ]
 
 [dependency-groups]

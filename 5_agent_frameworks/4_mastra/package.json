@@ -14,15 +14,16 @@
     "dev": "node --import tsx scripts/dev.ts"
   },
   "dependencies": {
+    "@ai-sdk/google-vertex": "^5.0.142",
     "@ai-sdk/openai": "^3.0.71",
-    "@mastra/core": "^1.42.0",
-    "@mastra/mcp": "^1.10.0",
+    "@mastra/core": "^1.85.0",
+    "@mastra/mcp": "^2.10.0",
     "dotenv": "^17.2.3",
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/node": "^24.5.0",
-    "mastra": "^1.13.0",
+    "mastra": "^1.40.1",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"
   }

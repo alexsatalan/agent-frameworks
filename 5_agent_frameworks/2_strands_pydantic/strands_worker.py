@@ -32,6 +32,7 @@ from strands import Agent, tool  # noqa: E402
 from strands.models.openai import OpenAIModel  # noqa: E402
 from strands.tools.mcp import MCPClient  # noqa: E402
 from mcp import stdio_client, StdioServerParameters  # noqa: E402
+from strands.models.gemini import GeminiModel
 
 import board  # noqa: E402
 
@@ -44,8 +45,15 @@ GOAL = "Read notes.txt, translate its contents into natural Spanish, and write t
 # the shared site (the board file's folder) when working a Day 5 task.
 WORK_DIR = WORKSPACE if TASK_ID is None else Path(sys.argv[2]).resolve().parent
 
-model = OpenAIModel(client_args={"api_key": os.environ["OPENAI_API_KEY"]}, model_id=MODEL)
+#model = OpenAIModel(client_args={"api_key": os.environ["OPENAI_API_KEY"]}, model_id=MODEL)
 
+model = GeminiModel(
+    model_id="gemini-2.5-flash",
+    params={
+        "temperature": 0.2,
+        "max_output_tokens": 4096,
+    },
+)
 
 @tool
 def show_todos() -> list[dict]:

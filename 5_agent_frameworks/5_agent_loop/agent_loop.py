@@ -28,8 +28,11 @@ from dotenv import load_dotenv
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+HERE = Path(__file__).resolve().parent
+ENV_FILE = HERE.parent.parent / ".env"
+load_dotenv(ENV_FILE, override=True)
 load_dotenv(override=True)  # the orchestrator and its sub-agents make ADK calls, so they need the API keys
-os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "FALSE")  # use the Gemini API, not Vertex, as on Day 1
+#os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "FALSE")  # use the Gemini API, not Vertex, as on Day 1
 
 import config  # noqa: E402  # imported after load_dotenv so it sees any model ids set in .env
 

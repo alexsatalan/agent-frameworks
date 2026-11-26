@@ -1,34 +1,29 @@
-from agents import Agent, function_tool, ModelSettings
-from messenger import send_email, push
 import os
-from dotenv import load_dotenv
-load_dotenv(override=True)
+from typing import Dict
 
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
-USE_EMAIL = os.getenv("USE_EMAIL", "true").lower() == "true"
+import sendgrid
+from sendgrid.helpers.mail import Email, Mail, Content, To
+from google.adk.agents import Agent
 
-settings = ModelSettings(tool_choice="required")
+def send_email(subject: str, html_body: str) -> Dict[str, str]:
+    """ Send out an email with the given subject and HTML body """
+    sg = sendgrid.SendGridAPIClient(api_key=os.environ.get('SENDGRID_API_KEY'))
+    from_email = Email("alex.satalan@gmail.com") # Change this to your verified email
+    to_email = To("alexandru-claudiu.satalan@ing.com") # Change this to your email
+    content = Content("text/html", html_body)
+    mail = Mail(from_email, to_email, subject, content).get()
+    sg.client.mail.send.post(request_body=mail)
+    return "success"
 
-@function_tool
-def send_email_tool(subject: str, text_body: str, html_body: str) -> str:
-    """
-    Send out an email with the given subject and body
-    
-    Args:
-        subject: The subject of the email
-        text_body: The body of the email as plain text
-        html_body: The HTML body of the email
-    """
-    if USE_EMAIL:
-        send_email(subject, text_body, html_body)
-    else:
-        push(f"Subject: {subject}\n\n{text_body}")
-    return "Email sent successfully"
+#tools = [send_email]
 
+INSTRUCTIONS = """You are able to send a nicely formatted HTML email based on a detailed report.
+You will be provided with a detailed report. You should use your tool to send one email, providing the 
+report converted into clean, well presented HTML with an appropriate subject line."""
 
-INSTRUCTIONS = """
-You are provided with a detailed report. Use your tool to send an email, converting the report into
-a clean, well presented HTML email with an appropriate subject line.
-"""
-
-email_agent = Agent(name="Email Agent", instructions=INSTRUCTIONS, tools=[send_email_tool], model=MODEL_NAME, model_settings=settings)
+email_agent = Agent(
+    name="EmailAgent",
+    instruction=INSTRUCTIONS,
+    tools=[send_email],
+    model="gemini-2.5-pro",
+)

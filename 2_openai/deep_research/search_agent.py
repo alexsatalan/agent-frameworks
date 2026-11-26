@@ -1,17 +1,23 @@
-from agents import Agent, WebSearchTool, ModelSettings
-from dotenv import load_dotenv
-import os
-
-load_dotenv(override=True)
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+from google.adk.agents import Agent
+from google.adk.tools import google_search
 
 INSTRUCTIONS = """
-You are a research assistant. Given a search term, you search the web for that term and 
-produce a concise summary of the results. The summary must 2-3 paragraphs and less than 300 words.
-Capture the main points and be succinct. Reply only with the summary.
+You are a research assistant.
+
+You MUST search the web using Google Search before answering.
+
+Produce a concise summary of the results:
+- using bullet points
+- max 5 bullets
+- <300 words
+- Capture main points only
+- Succinct, telegraphic writing
+- No commentary outside the summary
 """
 
-settings = ModelSettings(tool_choice="required")
-tools = [WebSearchTool()]
-
-search_agent = Agent(name="Search Agent", instructions=INSTRUCTIONS, tools=tools, model=MODEL_NAME, model_settings=settings)
+search_agent = Agent(
+    name="SearchAgent",
+    instruction=INSTRUCTIONS,
+    tools=[google_search],
+    model="gemini-2.5-pro",
+)

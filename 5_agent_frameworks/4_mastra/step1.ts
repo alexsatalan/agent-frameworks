@@ -9,12 +9,18 @@
 
 import "./env.ts";
 import { Agent } from "@mastra/core/agent";
+import { createVertex } from "@ai-sdk/google-vertex";
+
+const vertex = createVertex({
+  project: process.env.GOOGLE_VERTEX_PROJECT,
+  location: process.env.GOOGLE_VERTEX_LOCATION,
+});
 
 const agent = new Agent({
   id: "assistant",
   name: "Assistant",
   instructions: "You are a concise, friendly assistant. Reply in a single short sentence.",
-  model: "openai/gpt-5.4-mini",
+  model: vertex("gemini-2.5-flash"),
 });
 
 console.log(`Created agent: ${agent.name}`);
